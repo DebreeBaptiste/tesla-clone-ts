@@ -31,7 +31,7 @@ export const Model: React.FC<{ model: ModelProps }> = ({ model }) => {
     return () => {
       window.removeEventListener("resize", handleResize);
     };
-  }, []);
+  }, [changeMobileDevice]);
 
   useEffect(() => {
     if (pathname === "/model3" || pathname === "/powerwall") {
@@ -39,11 +39,7 @@ export const Model: React.FC<{ model: ModelProps }> = ({ model }) => {
     } else {
       changeColor("black");
     }
-  }, [pathname]);
-
-  model.details.map((detail: any) => {
-    console.log(detail.value.slice(-4));
-  });
+  }, [pathname, changeColor]);
 
   return (
     <div
@@ -77,7 +73,7 @@ export const Model: React.FC<{ model: ModelProps }> = ({ model }) => {
         }`}
       >
         <div className="model-content-technical-container">
-          {model.details.map((detail: any) => (
+          {model.details.map((detail) => (
             <div key={detail.id} className="model-content-technical">
               {detail.value.slice(-4) === ".svg" ? (
                 <img

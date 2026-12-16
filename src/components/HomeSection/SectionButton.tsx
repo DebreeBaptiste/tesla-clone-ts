@@ -8,8 +8,8 @@ import { Button } from "../Button";
 import "./styles.scss";
 
 interface SectionButtonProps {
-  name: string;
-  buttonDarkText: string;
+  name?: string;
+  buttonDarkText?: string;
   buttonLightText?: string;
   buttonTransparent?: string;
   opacity: number;

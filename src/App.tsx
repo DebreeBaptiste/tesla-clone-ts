@@ -1,8 +1,8 @@
 /* tools */
 import { Route, Routes } from "react-router-dom";
-import { ColorProvider } from "./Hooks/ColorContext";
-import { ModalProvider } from "./Hooks/ModalContext";
-import { MobileProvider } from "./Hooks/mobileContext";
+import { ColorProvider } from "./Hooks/ColorProvider";
+import { ModalProvider } from "./Hooks/ModalProvider";
+import { MobileProvider } from "./Hooks/mobileProvider";
 
 /* components */
 import { Header } from "./components/Header";
@@ -18,6 +18,13 @@ import { NotFound } from "./pages/NotFound/NotFound";
 /* data */
 import { data } from "./data/data";
 
+/* types */
+import type { HomeItemProps, ModelProps } from "./@types/model";
+
+// Only items with a slug and details have their own page
+const hasDetailPage = (item: HomeItemProps): item is ModelProps =>
+  Boolean(item.name && item.slug && item.technicalDescription && item.details);
+
 function App() {
   return (
     <>
@@ -27,7 +34,7 @@ function App() {
             <Header data={data} />
             <Routes>
               <Route path="/" element={<Home data={data} />} />
-              {data.items.map((item: any) => (
+              {data.items.filter(hasDetailPage).map((item) => (
                 <Route
                   key={item.id}
                   path={item.slug}

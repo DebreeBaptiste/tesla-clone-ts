@@ -8,14 +8,13 @@ import { Logo } from "./Logo";
 import { NavBar } from "./NavBar";
 import { NavItem } from "./NavItem";
 
+/* types */
+import type { HomeProps } from "../../@types/data";
+
 /* Styles */
 import "./styles.scss";
 
-interface HeaderProps {
-  data: any;
-}
-
-export const Header = ({ data }: HeaderProps) => {
+export const Header = ({ data }: HomeProps) => {
   const { color } = useContext(ColorContext);
   const { modalHandler } = useContext(ModalContext);
   const { pathname } = useLocation();
@@ -24,9 +23,10 @@ export const Header = ({ data }: HeaderProps) => {
     <header className={`header ${pathname !== "/" && "not-fixed"}`}>
       <Logo />
       <NavBar className="main-nav">
-        {data.items.map((item: any) => {
+        {data.items.map((item) => {
           return (
-            item.name && (
+            item.name &&
+            item.slug && (
               <NavItem path={item.slug} key={item.id}>
                 {item.name}
               </NavItem>
@@ -46,7 +46,7 @@ export const Header = ({ data }: HeaderProps) => {
           className={`button-menu-right ${
             color === "white" ? "button-menu-right-white" : ""
           }`}
-          onClick={() => modalHandler(false)}
+          onClick={() => modalHandler(true)}
         >
           Menu
         </button>

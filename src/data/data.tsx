@@ -1,4 +1,6 @@
-export const data = {
+import type { HomeProps } from "../@types/data";
+
+export const data: HomeProps["data"] = {
   items: [
     {
       id: 1,

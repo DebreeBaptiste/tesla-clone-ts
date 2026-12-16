@@ -20,7 +20,7 @@ export const Testdrive = ({ data }: HomeProps) => {
   // Change color of the header when the page is loaded
   useEffect(() => {
     changeColor("black");
-  }, []);
+  }, [changeColor]);
 
   return (
     <>

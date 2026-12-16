@@ -25,7 +25,7 @@ export const ModelSpecifications: React.FC<{ model: ModelProps }> = ({
       </div>
 
       <section className="specification-features">
-        {model.technicalDescription.features.map((feature: FeatureProps) => (
+        {model.technicalDescription.features?.map((feature: FeatureProps) => (
           <div key={feature.id} className="specification-feature">
             <div className="specification-feature-content">
               <h4 className="specification-feature-title">{feature.title}</h4>

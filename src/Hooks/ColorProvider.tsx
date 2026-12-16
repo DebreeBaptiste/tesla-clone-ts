@@ -1,14 +1,5 @@
-import React, { createContext, useState, ReactNode } from "react";
-
-interface ColorContextProps {
-  color: string;
-  changeColor: (newColor: string) => void;
-}
-
-export const ColorContext = createContext<ColorContextProps>({
-  color: "black",
-  changeColor: () => {},
-});
+import { useCallback, useState, type ReactNode } from "react";
+import { ColorContext } from "./ColorContext";
 
 interface ColorProviderProps {
   children: ReactNode;
@@ -17,9 +8,9 @@ interface ColorProviderProps {
 export const ColorProvider = ({ children }: ColorProviderProps) => {
   const [color, setColor] = useState("black"); // Initial color value
 
-  const changeColor = (newColor: string) => {
+  const changeColor = useCallback((newColor: string) => {
     setColor(newColor);
-  };
+  }, []);
 
   return (
     <ColorContext.Provider value={{ color, changeColor }}>

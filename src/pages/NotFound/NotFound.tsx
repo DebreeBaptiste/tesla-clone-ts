@@ -10,7 +10,7 @@ export const NotFound = () => {
 
   useEffect(() => {
     changeColor("black");
-  }, []);
+  }, [changeColor]);
 
   return (
     <>
