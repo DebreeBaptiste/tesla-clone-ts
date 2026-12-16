@@ -45,7 +45,7 @@ export const TestdriveChoice = ({ data }: HomeProps) => {
         <img
           src={data.items[model].images.testdriveModel}
           className="testdrive-choice-image"
-          alt={`picture of {model} tesla car`}
+          alt={`picture of ${data.items[model].name} tesla car`}
         />
       </div>
     </section>

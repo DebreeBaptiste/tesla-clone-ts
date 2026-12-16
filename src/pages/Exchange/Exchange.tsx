@@ -17,7 +17,7 @@ export const Exchange: React.FC = () => {
   // Change color of the header when the page is loaded
   useEffect(() => {
     changeColor("black");
-  }, []);
+  }, [changeColor]);
 
   /**
    *  Handle the tooltip event
@@ -26,9 +26,11 @@ export const Exchange: React.FC = () => {
    * @description If the event is a click, check if the target is the tooltip button or not.
    * If it's not, close the tooltip. If it is, open the tooltip and keep it open.
    */
-  const handleTooltipMouseEvent = (event: any) => {
+  const handleTooltipMouseEvent = (event: React.MouseEvent<HTMLElement>) => {
     if (event.type === "click") {
-      if (event.target.className !== "exchange-form-button-tooltip") {
+      if (
+        (event.target as Element).className !== "exchange-form-button-tooltip"
+      ) {
         setOpenTooltip(false);
         return setKeepTooltipOpen(false);
       }
@@ -45,7 +47,7 @@ export const Exchange: React.FC = () => {
     }
   };
 
-  const handleClick = (event: any) => {
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     handleTooltipMouseEvent(event);
   };
 

@@ -1,5 +1,5 @@
 /* tools */
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ColorContext } from "../../Hooks/ColorContext";
 
 /* components */
@@ -10,11 +10,9 @@ import { SectionModel } from "../../components/HomeSection/SectionModel";
 
 /* types */
 import { HomeProps } from "../../@types/data.js";
-import { ModelProps } from "../../@types/model.js";
 
 export const Home = ({ data }: HomeProps) => {
   const [activeSection, setActiveSection] = useState<string>("discover-tesla");
-  const [sectionData, setActiveSectionData] = useState<any>({});
   const [opacity, setOpacity] = useState<number>(1);
   const [timeline, setTimeline] = useState<boolean>(false);
 
@@ -26,7 +24,7 @@ export const Home = ({ data }: HomeProps) => {
     } else {
       changeColor("black");
     }
-  }, [activeSection]);
+  }, [activeSection, changeColor]);
 
   useEffect(() => {
     setTimeout(() => {
@@ -34,30 +32,25 @@ export const Home = ({ data }: HomeProps) => {
     }, 1500);
   }, []);
 
-  useMemo(() => {
-    data.items.find((item: { className: string }) => {
-      if (item.className === activeSection) {
-        setActiveSectionData(item);
-      }
-    });
-  }, [activeSection]);
+  const sectionData =
+    data.items.find((item) => item.className === activeSection) ??
+    data.items[0];
 
   return (
     <main className="home">
       <Section>
-        {data.items.map((item: ModelProps) => {
+        {data.items.map((item) => {
           return (
             <BackgroundSection
               data={item}
               key={item.id}
               setActiveSection={setActiveSection}
-              setOpacity={(value) => setOpacity(value)}
+              setOpacity={setOpacity}
             />
           );
         })}
         <SectionModel
           name={sectionData.title}
-          slug={sectionData.bookTestDriveSlug}
           bookTestDrive={sectionData.bookTestDrive}
           bookTestDriveSlug={sectionData.bookTestDriveSlug}
           opacity={opacity}

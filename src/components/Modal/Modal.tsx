@@ -11,11 +11,10 @@ export const Modal = ({ data }: HomeProps) => {
 
   const { pathname } = useLocation();
 
+  // Close the modal when the page changes
   useEffect(() => {
-    if (modalOpen) {
-      modalHandler(!modalOpen);
-    }
-  }, [pathname]);
+    modalHandler(false);
+  }, [pathname, modalHandler]);
 
   return (
     <>
@@ -30,7 +29,7 @@ export const Modal = ({ data }: HomeProps) => {
                   width="24px"
                   height="24px"
                   fill="#171a20"
-                  onClick={(modalOpen) => modalHandler(!modalOpen)}
+                  onClick={() => modalHandler(false)}
                 >
                   <path d="M 4.7070312 3.2929688 L 3.2929688 4.7070312 L 10.585938 12 L 3.2929688 19.292969 L 4.7070312 20.707031 L 12 13.414062 L 19.292969 20.707031 L 20.707031 19.292969 L 13.414062 12 L 20.707031 4.7070312 L 19.292969 3.2929688 L 12 10.585938 L 4.7070312 3.2929688 z" />
                 </svg>
@@ -38,9 +37,9 @@ export const Modal = ({ data }: HomeProps) => {
             </div>
             <section className="modal-content">
               <ul className="modal-list">
-                {data.menu.map((item: any) => (
-                  <Link to={item.slug} className="modal-link">
-                    <li className="modal-item" key={item.id}>
+                {data.menu.map((item) => (
+                  <Link to={item.slug} className="modal-link" key={item.id}>
+                    <li className="modal-item">
                       <span>{item.name}</span>
                     </li>
                   </Link>
@@ -52,7 +51,7 @@ export const Modal = ({ data }: HomeProps) => {
       </div>
       <div
         className="modal-backdrop"
-        onClick={(modalOpen) => modalHandler(!modalOpen)}
+        onClick={() => modalHandler(false)}
       ></div>
     </>
   );

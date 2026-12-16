@@ -3,13 +3,13 @@ import { useContext, useEffect, useRef } from "react";
 import { MobileContext } from "../../Hooks/mobileContext";
 
 /* types */
-import { ModelProps } from "../../@types/model";
+import type { HomeItemProps } from "../../@types/model";
 
 /* styles */
 import "./styles.scss";
 
 interface BackgroundSectionProps {
-  data: ModelProps;
+  data: HomeItemProps;
   setActiveSection: (section: string) => void;
   setOpacity: (opacity: number) => void;
 }
@@ -39,7 +39,7 @@ export const BackgroundSection = ({
     return () => {
       window.removeEventListener("resize", handleResize);
     };
-  }, []);
+  }, [changeMobileDevice]);
 
   /* OBSERVER LOGIC */
   const BackgroundSectionRef = useRef<HTMLDivElement>(null);
@@ -69,14 +69,19 @@ export const BackgroundSection = ({
     };
 
     // Create IntersectionObserver
-    const obserser = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => handleChangeSection(entries),
       option
     );
 
     // Observe BackgroundSectionRef
-    obserser.observe(BackgroundSectionRef.current!);
-  });
+    observer.observe(BackgroundSectionRef.current!);
+
+    // Stop observing on component unmount
+    return () => {
+      observer.disconnect();
+    };
+  }, [setActiveSection, setOpacity]);
 
   return (
     <div ref={BackgroundSectionRef} className={`${className}`}>

@@ -8,7 +8,6 @@ import "./styles.scss";
 
 interface ModelProps {
   name: string;
-  slug: string;
   bookTestDrive?: string;
   bookTestDriveSlug: string;
   opacity: number;
@@ -17,7 +16,6 @@ interface ModelProps {
 
 export const SectionModel = ({
   name,
-  slug,
   bookTestDrive,
   bookTestDriveSlug,
   opacity,
